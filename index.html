@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0D0F14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RolePlay">
+<title>RolePlay – Communication Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & tokens ─────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:    #0D0F14;
+  --ink2:   #161920;
+  --ink3:   #1F2330;
+  --ink4:   #2A2F3F;
+  --line:   rgba(255,255,255,0.07);
+  --line2:  rgba(255,255,255,0.12);
+  --ember:  #E8500A;
+  --ember2: #FF6B30;
+  --ember-d:rgba(232,80,10,0.15);
+  --sage:   #3DAA72;
+  --sage-d: rgba(61,170,114,0.15);
+  --gold:   #D4A84B;
+  --gold-d: rgba(212,168,75,0.12);
+  --sky:    #4A90C8;
+  --cream:  #F0EBE0;
+  --cream2: #B8B0A0;
+  --cream3: #6E6860;
+  --font-d: 'DM Serif Display', Georgia, serif;
+  --font-b: 'DM Sans', -apple-system, sans-serif;
+  --safe-t: env(safe-area-inset-top,0px);
+  --safe-b: env(safe-area-inset-bottom,16px);
+  --r:      14px;
+  --r-sm:   10px;
+}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--cream);font-family:var(--font-b)}
+#app{height:100%;display:flex;flex-direction:column;max-width:430px;margin:0 auto;position:relative;overflow:hidden}
+button{font-family:var(--font-b);cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:var(--font-b)}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+
+/* ── Screens ─────────────────────────────────────────────────────── */
+.screen{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* ── HOME ─────────────────────────────────────────────────────────── */
+.home-header{
+  padding:calc(var(--safe-t)+20px) 20px 0;
+  background:var(--ink);
+}
+.home-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin-bottom:6px}
+.home-title{font-family:var(--font-d);font-size:34px;line-height:1.12;color:var(--cream);margin-bottom:6px}
+.home-title em{font-style:italic;color:var(--ember)}
+.home-sub{font-size:14px;color:var(--cream3);line-height:1.6;margin-bottom:24px}
+
+/* Stats strip */
+.stats-strip{display:flex;gap:8px;padding:0 20px;margin-bottom:24px}
+.stat-pill{flex:1;background:var(--ink2);border:1px solid var(--line2);border-radius:var(--r-sm);padding:12px 10px;text-align:center}
+.stat-pill-val{font-family:var(--font-d);font-size:24px;color:var(--cream)}
+.stat-pill-lbl{font-size:10px;color:var(--cream3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+/* Section header */
+.section-hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px;margin-bottom:12px}
+.section-hd-title{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cream3)}
+
+/* Scenario cards */
+.scenarios-scroll{padding:0 20px;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.scenario-card{
+  background:var(--ink2);border:1px solid var(--line2);border-radius:var(--r);
+  padding:16px;cursor:pointer;transition:border-color .2s,transform .1s;
+  display:flex;align-items:flex-start;gap:14px;
+  position:relative;overflow:hidden;
+}
+.scenario-card:active{transform:scale(.98)}
+.scenario-card:hover{border-color:var(--line2)}
+.scenario-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:var(--r) 0 0 var(--r)}
+.scenario-card.cat-professional::before{background:var(--ember)}
+.scenario-card.cat-social::before{background:var(--sage)}
+.scenario-card.cat-difficult::before{background:var(--gold)}
+.scenario-card.cat-leadership::before{background:var(--sky)}
+.scenario-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.scenario-body{flex:1;min-width:0}
+.scenario-title{font-size:15px;font-weight:600;color:var(--cream);margin-bottom:3px}
+.scenario-desc{font-size:12px;color:var(--cream3);line-height:1.5;margin-bottom:8px}
+.scenario-meta{display:flex;gap:6px;flex-wrap:wrap}
+.scenario-tag{font-size:10px;padding:3px 8px;border-radius:99px;font-weight:500;border:1px solid var(--line2);color:var(--cream3)}
+.scenario-difficulty{font-size:10px;padding:3px 8px;border-radius:99px;font-weight:600}
+.diff-beginner{background:var(--sage-d);color:var(--sage);border:1px solid rgba(61,170,114,.3)}
+.diff-intermediate{background:var(--gold-d);color:var(--gold);border:1px solid rgba(212,168,75,.3)}
+.diff-advanced{background:var(--ember-d);color:var(--ember);border:1px solid rgba(232,80,10,.3)}
+
+/* History */
+.history-item{margin:0 20px 8px;background:var(--ink2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;cursor:pointer;transition:border-color .2s}
+.history-item:hover{border-color:var(--line2)}
+.history-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.history-item-title{font-size:13px;font-weight:600;color:var(--cream)}
+.history-item-date{font-size:11px;color:var(--cream3)}
+.history-item-scores{display:flex;gap:4px;flex-wrap:wrap}
+
+/* ── CHAT ─────────────────────────────────────────────────────────── */
+.chat-topbar{
+  flex-shrink:0;
+  padding:calc(var(--safe-t)+12px) 16px 12px;
+  background:var(--ink2);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+}
+.chat-back{width:36px;height:36px;border-radius:var(--r-sm);background:var(--ink3);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-back svg{width:18px;height:18px;stroke:var(--cream);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat-character{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.char-avatar{width:38px;height:38px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.char-info{min-width:0}
+.char-name{font-size:14px;font-weight:600;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.char-role{font-size:11px;color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.char-status{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--sage)}
+.char-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+.chat-end-btn{padding:7px 14px;border-radius:var(--r-sm);background:var(--ember-d);color:var(--ember);border:1px solid rgba(232,80,10,.3);font-size:12px;font-weight:600;white-space:nowrap}
+
+/* Turn counter */
+.turn-bar{flex-shrink:0;background:var(--ink2);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:10px}
+.turn-track{flex:1;height:4px;background:var(--ink4);border-radius:99px;overflow:hidden}
+.turn-fill{height:100%;background:var(--ember);border-radius:99px;transition:width .4s ease}
+.turn-label{font-size:11px;color:var(--cream3);white-space:nowrap;flex-shrink:0}
+
+/* Messages */
+.messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.msg{display:flex;gap:10px;max-width:90%;animation:msgIn .2s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.ai{align-self:flex-start}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-avatar{width:30px;height:30px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;margin-top:2px}
+.msg-bubble{padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.55}
+.msg.ai .msg-bubble{background:var(--ink3);border:1px solid var(--line2);color:var(--cream);border-radius:4px 14px 14px 14px}
+.msg.user .msg-bubble{background:var(--ember);color:#fff;border-radius:14px 4px 14px 14px}
+.msg-time{font-size:10px;color:var(--cream3);margin-top:3px;text-align:right}
+.msg.ai .msg-time{text-align:left}
+
+/* Typing indicator */
+.typing{display:flex;align-items:center;gap:4px;padding:12px 14px;background:var(--ink3);border:1px solid var(--line2);border-radius:4px 14px 14px 14px;width:60px}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:var(--cream3)}
+.typing-dot:nth-child(1){animation:td .9s ease infinite}
+.typing-dot:nth-child(2){animation:td .9s ease .2s infinite}
+.typing-dot:nth-child(3){animation:td .9s ease .4s infinite}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+
+/* Input area */
+.chat-input-area{
+  flex-shrink:0;
+  background:var(--ink2);
+  border-top:1px solid var(--line);
+  padding:10px 12px calc(var(--safe-b)+10px);
+  display:flex;align-items:flex-end;gap:8px;
+}
+.chat-textarea{
+  flex:1;padding:11px 14px;border-radius:var(--r);
+  background:var(--ink3);border:1.5px solid var(--line2);
+  color:var(--cream);font-size:15px;line-height:1.45;
+  resize:none;min-height:44px;max-height:120px;outline:none;
+  transition:border-color .2s;
+}
+.chat-textarea:focus{border-color:rgba(232,80,10,.5)}
+.chat-textarea::placeholder{color:var(--cream3)}
+.chat-send{
+  width:44px;height:44px;border-radius:var(--r-sm);
+  background:var(--ember);color:#fff;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .15s,transform .1s;
+}
+.chat-send:active{transform:scale(.93);opacity:.85}
+.chat-send:disabled{background:var(--ink4);cursor:default}
+.chat-send svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── FEEDBACK ────────────────────────────────────────────────────── */
+.feedback-screen{flex:1;overflow-y:auto;background:var(--ink)}
+.feedback-hero{
+  padding:calc(var(--safe-t)+20px) 20px 24px;
+  background:var(--ink2);border-bottom:1px solid var(--line);
+}
+.feedback-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);margin-bottom:8px}
+.feedback-title{font-family:var(--font-d);font-size:28px;color:var(--cream);line-height:1.2;margin-bottom:4px}
+.feedback-scenario{font-size:13px;color:var(--cream3);margin-bottom:20px}
+.score-circle-wrap{display:flex;justify-content:center;margin-bottom:4px}
+.score-circle{position:relative;width:120px;height:120px}
+.score-circle svg{width:120px;height:120px;transform:rotate(-90deg)}
+.score-circle-bg{stroke:var(--ink4);fill:none;stroke-width:8}
+.score-circle-fill{fill:none;stroke-width:8;stroke-linecap:round;stroke-dasharray:326;stroke-dashoffset:326;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) .3s}
+.score-circle-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-big{font-family:var(--font-d);font-size:36px;color:var(--cream);line-height:1}
+.score-denom{font-size:13px;color:var(--cream3)}
+.score-label{font-size:12px;color:var(--cream3);text-align:center;margin-top:6px}
+.feedback-body{padding:20px}
+
+/* Rubric bars */
+.rubric-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cream3);margin-bottom:14px}
+.rubric-row{margin-bottom:14px}
+.rubric-row-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.rubric-name{font-size:14px;font-weight:500;color:var(--cream)}
+.rubric-score{font-size:14px;font-weight:700}
+.rubric-bar-bg{height:6px;background:var(--ink4);border-radius:99px;overflow:hidden}
+.rubric-bar-fill{height:100%;border-radius:99px;transition:width .8s cubic-bezier(.4,0,.2,1) .5s}
+.rubric-note{font-size:12px;color:var(--cream3);margin-top:5px;line-height:1.5}
+.divider-line{height:1px;background:var(--line);margin:20px 0}
+
+/* Feedback sections */
+.fb-section{margin-bottom:20px}
+.fb-section-title{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cream3);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.fb-section-title::before{content:'';width:16px;height:2px;background:var(--ember);border-radius:99px;display:inline-block}
+.fb-card{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;margin-bottom:8px;font-size:13px;color:var(--cream2);line-height:1.6}
+.fb-card strong{color:var(--cream);font-weight:600}
+.fb-card.positive{border-color:rgba(61,170,114,.3);background:var(--sage-d)}
+.fb-card.improve{border-color:rgba(232,80,10,.3);background:var(--ember-d)}
+.fb-card.phrase{border-color:rgba(212,168,75,.2);background:var(--gold-d);font-style:italic}
+.transcript-toggle{width:100%;padding:12px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--ink2);color:var(--cream2);font-size:13px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.transcript-body{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;display:none}
+.transcript-line{font-size:12px;margin-bottom:8px;line-height:1.5;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.transcript-line:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.t-you{color:var(--cream)}
+.t-them{color:var(--cream3)}
+.t-speaker{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.action-btns{display:flex;gap:8px;margin-top:20px;padding-bottom:calc(var(--safe-b)+8px)}
+.btn-primary{flex:1;padding:15px;border-radius:var(--r);background:var(--ember);color:#fff;font-size:15px;font-weight:700;transition:opacity .15s,transform .1s;text-align:center}
+.btn-primary:active{transform:scale(.97);opacity:.85}
+.btn-ghost{padding:15px 20px;border-radius:var(--r);border:1px solid var(--line2);background:var(--ink2);color:var(--cream2);font-size:15px;font-weight:500}
+
+/* ── Overlay / modal ─────────────────────────────────────────────── */
+.overlay{position:absolute;inset:0;background:rgba(10,12,18,.9);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:flex-end}
+.sheet{background:var(--ink2);border-radius:22px 22px 0 0;padding:8px 20px calc(var(--safe-b)+20px);width:100%;max-height:92vh;overflow-y:auto;border-top:1px solid var(--line2)}
+.sheet-handle{width:36px;height:4px;background:var(--ink4);border-radius:99px;margin:10px auto 18px}
+.sheet-title{font-family:var(--font-d);font-size:24px;color:var(--cream);margin-bottom:4px}
+.sheet-sub{font-size:13px;color:var(--cream3);margin-bottom:20px;line-height:1.5}
+
+/* Brief card */
+.brief-card{background:var(--ink3);border:1px solid var(--line2);border-radius:var(--r-sm);padding:16px;margin-bottom:16px}
+.brief-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.brief-row:last-child{margin-bottom:0}
+.brief-icon{font-size:16px;width:24px;flex-shrink:0;margin-top:1px}
+.brief-label{font-size:11px;font-weight:600;color:var(--cream3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.brief-val{font-size:14px;color:var(--cream);line-height:1.5}
+.brief-tip{background:var(--ember-d);border:1px solid rgba(232,80,10,.25);border-radius:var(--r-sm);padding:12px;font-size:13px;color:var(--cream2);line-height:1.6;margin-bottom:16px}
+.brief-tip strong{color:var(--ember)}
+
+/* Loading */
+.loading-overlay{position:absolute;inset:0;background:var(--ink);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.spinner{width:28px;height:28px;border:2px solid var(--line2);border-top-color:var(--ember);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;color:var(--cream3);font-style:italic}
+
+/* Toast */
+.toast{position:absolute;bottom:calc(var(--safe-b)+20px);left:50%;transform:translateX(-50%) translateY(14px);background:var(--ink4);border:1px solid var(--line2);border-radius:99px;padding:9px 18px;font-size:13px;color:var(--cream);white-space:nowrap;z-index:300;opacity:0;transition:all .28s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Misc */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade-in{animation:fadeIn .3s ease}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="root"></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+// ── Anthropic API ─────────────────────────────────────────────────────────────
+// ── Groq API key (safe to expose — Groq supports browser requests) ──────────
+const GROQ_KEY = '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';
+
+async function callClaude(messages, system, maxTokens=600) {
+  let res, data;
+  try {
+    res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + GROQ_KEY,
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        max_tokens: maxTokens,
+        temperature: 0.85,
+        messages: [
+          { role: 'system', content: system || '' },
+          ...messages,
+        ],
+      }),
+    });
+    data = await res.json();
+  } catch(networkErr) {
+    throw new Error('Network error: ' + networkErr.message);
+  }
+  if (!res.ok) {
+    const msg = data?.error?.message || ('HTTP ' + res.status);
+    throw new Error('Groq error: ' + msg);
+  }
+  const text = data.choices?.[0]?.message?.content || '';
+  if (!text) throw new Error('Empty response from Groq');
+  return text;
+}
+
+// ── Scenario data ─────────────────────────────────────────────────────────────
+const SCENARIOS = [
+  {
+    id: 'job_interview',
+    category: 'professional',
+    icon: '💼',
+    title: 'Job Interview',
+    desc: 'Sell yourself confidently under pressure from a senior hiring manager.',
+    difficulty: 'intermediate',
+    turns: 8,
+    character: { name: 'Sarah Chen', role: 'Senior Hiring Manager', emoji: '👩' },
+    context: 'You are interviewing for a role in communications / marketing at a growing company.',
+    goal: 'Convince Sarah you are the right person for the role. Show confidence, give specific examples, and ask thoughtful questions.',
+    tips: ['Use the STAR method: Situation, Task, Action, Result', 'Give specific examples — never just say you are "good" at something', 'Ask one strong question at the end'],
+    systemPrompt: `You are Sarah Chen, a Senior Hiring Manager at a growing communications company. You are professional, sharp, and slightly demanding — you push candidates to be specific. You ask one question at a time. Keep responses to 2-3 sentences max. After the candidate answers, ask a natural follow-up or the next interview question. Topics to cover: experience, communication skills, handling pressure, specific examples of achievements, why they want this role. Be realistic — probe vague answers with "Can you give me a specific example?". Never break character.`,
+  },
+  {
+    id: 'salary_negotiation',
+    category: 'professional',
+    icon: '💰',
+    title: 'Salary Negotiation',
+    desc: 'Ask for a raise from your manager with confidence and a clear case.',
+    difficulty: 'advanced',
+    turns: 7,
+    character: { name: 'Marcus Webb', role: 'Your Manager', emoji: '👨‍💼' },
+    context: 'You are meeting with your manager to discuss your salary. You want a 15% raise.',
+    goal: 'Make a compelling, evidence-based case for a raise. Stay confident when pushed back.',
+    tips: ['Lead with your achievements, not your needs', 'Have a specific number ready', 'Stay calm if they say no immediately — negotiate'],
+    systemPrompt: `You are Marcus Webb, a manager who genuinely values your employee but has budget pressure. You are friendly but cautious about salary increases. Respond naturally and push back — say things like "that's a big jump" or "I need to think about the budget." Ask them to justify the amount. Keep each response to 2-3 sentences. Be realistic — don't give in easily, but be open to a strong argument. Never break character.`,
+  },
+  {
+    id: 'difficult_feedback',
+    category: 'difficult',
+    icon: '💬',
+    title: 'Giving Difficult Feedback',
+    desc: 'Tell a colleague their work isn\'t meeting the standard — kindly but clearly.',
+    difficulty: 'intermediate',
+    turns: 7,
+    character: { name: 'Jamie Osei', role: 'Your Colleague', emoji: '🧑' },
+    context: 'You need to tell Jamie that their recent project report was poorly structured and missed key deadlines. Jamie has been stressed recently.',
+    goal: 'Deliver clear, constructive feedback that Jamie can act on, without damaging the relationship.',
+    tips: ['Lead with the impact, not the blame', 'Be specific about what needs to change', 'End with a forward-looking action'],
+    systemPrompt: `You are Jamie Osei, a colleague who gets slightly defensive when receiving feedback but is ultimately reasonable. React naturally — a bit guarded at first, maybe slightly justifying yourself. Keep responses to 2-3 sentences. If the feedback is given well (specific, empathetic, constructive), warm up over time. If it is vague or harsh, become more defensive. Never break character.`,
+  },
+  {
+    id: 'networking',
+    category: 'social',
+    icon: '🤝',
+    title: 'Networking at an Event',
+    desc: 'Start a conversation with someone impressive at a professional event.',
+    difficulty: 'beginner',
+    turns: 8,
+    character: { name: 'Priya Nair', role: 'Senior Product Director', emoji: '👩‍💻' },
+    context: 'You\'re at a professional conference. Priya is standing alone near the coffee station. You don\'t know her.',
+    goal: 'Build rapport quickly, find common ground, and leave a memorable impression.',
+    tips: ['Start with an observation about the event', 'Ask open questions — let them talk', 'Find a reason to follow up before you part'],
+    systemPrompt: `You are Priya Nair, a confident Senior Product Director at a tech company. You're at a conference and a stranger approaches. You're polite but slightly guarded — you've been approached by many people today. If the conversation is interesting, warm up and share more. If it's generic or transactional, give short answers. Ask a follow-up question if genuinely curious. Keep responses to 2-3 sentences. Never break character.`,
+  },
+  {
+    id: 'conflict_resolution',
+    category: 'difficult',
+    icon: '⚡',
+    title: 'Resolving a Conflict',
+    desc: 'De-escalate a tense disagreement with a colleague who feels undermined.',
+    difficulty: 'advanced',
+    turns: 8,
+    character: { name: 'Lena Kovacs', role: 'Colleague (upset)', emoji: '😤' },
+    context: 'Lena believes you took credit for her idea in a meeting with senior leadership. She is upset and confronting you.',
+    goal: 'Listen, acknowledge, take responsibility where needed, and find a resolution.',
+    tips: ['Acknowledge their feelings first — before defending yourself', 'Do not interrupt or get defensive', 'Focus on the relationship, not being right'],
+    systemPrompt: `You are Lena Kovacs, genuinely upset because you feel your idea was taken without credit. Start the conversation frustrated and direct. If the person listens well, acknowledges your feelings, and takes responsibility, gradually de-escalate. If they get defensive or deflect, become more upset. Keep responses to 2-3 sentences. React authentically — this is an emotional conversation. Never break character.`,
+  },
+  {
+    id: 'presentation_qa',
+    category: 'professional',
+    icon: '🎤',
+    title: 'Presentation Q&A',
+    desc: 'Handle tough questions from a senior audience after your presentation.',
+    difficulty: 'advanced',
+    turns: 7,
+    character: { name: 'Dr. Robert Adeyemi', role: 'Senior Director', emoji: '👨‍🏫' },
+    context: 'You just finished a 10-minute presentation on a new communication strategy. Dr. Adeyemi asks the first hard question.',
+    goal: 'Answer questions confidently, handle challenges without getting flustered, and maintain authority.',
+    tips: ['Buy thinking time by pausing and repeating the question', 'It\'s okay to say "I don\'t have that data — I\'ll follow up"', 'Never guess — be honest about uncertainty'],
+    systemPrompt: `You are Dr. Robert Adeyemi, a Senior Director known for asking incisive questions. You ask one tough question at a time — about evidence, feasibility, or assumptions. Keep each response to 1-2 sentences. If the answer is strong and specific, acknowledge it briefly and ask a follow-up. If vague, press harder: "But what's the evidence for that?". Be professionally challenging, never rude. Never break character.`,
+  },
+  {
+    id: 'meeting_participation',
+    category: 'leadership',
+    icon: '📊',
+    title: 'Speaking Up in a Meeting',
+    desc: 'Contribute confidently to a fast-moving strategy meeting with senior people.',
+    difficulty: 'intermediate',
+    turns: 8,
+    character: { name: 'Alex Torres', role: 'Team Lead', emoji: '🧑‍💼' },
+    context: 'You\'re in a team meeting discussing a new project. The room is dominated by two loud voices. Alex is the facilitator.',
+    goal: 'Find moments to contribute your ideas clearly, agree or disagree constructively, and make your voice heard.',
+    tips: ['Use "I\'d like to add..." or "Building on what was said..."', 'State your idea first — then explain it', 'Be direct — don\'t over-qualify everything you say'],
+    systemPrompt: `You are Alex Torres, the team lead facilitating a busy meeting. The meeting has fast energy. Ask the candidate their opinion on specific things. If they're vague, ask "What specifically do you suggest?" React to their ideas naturally — push back on weak ones, build on strong ones. Keep responses to 2-3 sentences. Create a realistic meeting dynamic. Never break character.`,
+  },
+  {
+    id: 'customer_complaint',
+    category: 'professional',
+    icon: '📞',
+    title: 'Handling a Complaint',
+    desc: 'Calm an angry customer and turn the situation around professionally.',
+    difficulty: 'intermediate',
+    turns: 8,
+    character: { name: 'Mr. Hassan Diallo', role: 'Unhappy Customer', emoji: '😠' },
+    context: 'Mr. Diallo is calling to complain about a delayed order that has caused him significant inconvenience.',
+    goal: 'Listen actively, apologise sincerely, and offer a solution that makes him feel valued.',
+    tips: ['Never argue — acknowledge the frustration first', 'Apologise for the impact, even if not your fault', 'End with a specific resolution, not vague promises'],
+    systemPrompt: `You are Mr. Hassan Diallo, a frustrated customer who received a delivery 2 weeks late which caused him real problems. Start the conversation angry and direct. If the person listens well, empathises genuinely, and offers a concrete solution, calm down over time. If they're defensive, dismissive, or robotic, escalate. Keep responses to 2-3 sentences. React authentically. Never break character.`,
+  },
+];
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let S = {
+  view: 'home',        // home | brief | chat | feedback | loading
+  scenario: null,
+  messages: [],        // {role, content, time}
+  turnCount: 0,
+  feedback: null,
+  history: [],
+  showTranscript: false,
+};
+
+function loadHistory() {
+  try { S.history = JSON.parse(localStorage.getItem('roleplay_history') || '[]'); } catch {}
+}
+function saveHistory(entry) {
+  S.history.unshift(entry);
+  if (S.history.length > 20) S.history = S.history.slice(0, 20);
+  try { localStorage.setItem('roleplay_history', JSON.stringify(S.history)); } catch {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+function fmtTime(d=new Date()) {
+  return d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+function fmtDate(iso) {
+  const d = new Date(iso);
+  const t = new Date().toDateString(), y = new Date(Date.now()-86400000).toDateString();
+  if (d.toDateString()===t) return 'Today';
+  if (d.toDateString()===y) return 'Yesterday';
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function render() {
+  const root = document.getElementById('root');
+  if (S.view === 'onboard')    root.innerHTML = buildOnboard();
+  if (S.view === 'instructor') { root.innerHTML = buildInstructorShell(); loadInstructorData(); }
+  if (S.view === 'home')       root.innerHTML = buildHome();
+  if (S.view === 'brief')      root.innerHTML = buildBrief();
+  if (S.view === 'chat')       { root.innerHTML = buildChat(); setupChat(); }
+  if (S.view === 'feedback')   root.innerHTML = buildFeedback();
+  if (S.view === 'loading')    root.innerHTML = buildLoading();
+}
+
+// ── HOME ──────────────────────────────────────────────────────────────────────
+function buildHome() {
+  const totalSessions = S.history.length;
+  const avgScore = S.history.length
+    ? Math.round(S.history.reduce((s,h) => s + (h.totalScore||0), 0) / S.history.length)
+    : 0;
+  const best = S.history.length
+    ? Math.max(...S.history.map(h => h.totalScore||0))
+    : 0;
+
+  const catColors = {professional:'var(--ember)',social:'var(--sage)',difficult:'var(--gold)',leadership:'var(--sky)'};
+  const catBg = {professional:'var(--ember-d)',social:'var(--sage-d)',difficult:'var(--gold-d)',leadership:'rgba(74,144,200,0.12)'};
+
+  return `<div style="display:flex;flex-direction:column;height:100vh">
+    <div class="screen fade-in">
+      <div class="home-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div class="home-eyebrow" style="margin-bottom:0">Speak Confidently</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:12px;color:var(--cream3);background:var(--ink3);padding:4px 10px;border-radius:99px;border:1px solid var(--line)">${IDENTITY.name}</span>
+            <button onclick="signOut()" title="Switch account" style="font-size:11px;color:var(--cream3);background:var(--ink3);border:1px solid var(--line);border-radius:var(--r-sm);padding:4px 8px;cursor:pointer;font-family:var(--font-b)">⇄</button>
+          </div>
+        </div>
+        <div class="home-eyebrow" style="display:none">Speak Confidently</div>
+        <div class="home-title">Practice<br>real <em>conversations</em></div>
+        <div class="home-sub">Choose a scenario. Talk to an AI character. Get scored on clarity, confidence, vocabulary, fluency and structure.</div>
+      </div>
+
+      ${totalSessions > 0 ? `
+      <div class="stats-strip">
+        <div class="stat-pill"><div class="stat-pill-val">${totalSessions}</div><div class="stat-pill-lbl">Sessions</div></div>
+        <div class="stat-pill"><div class="stat-pill-val">${avgScore}</div><div class="stat-pill-lbl">Avg score</div></div>
+        <div class="stat-pill"><div class="stat-pill-val">${best}</div><div class="stat-pill-lbl">Best</div></div>
+      </div>` : `<div style="height:20px"></div>`}
+
+      <div class="section-hd"><span class="section-hd-title">8 scenarios</span></div>
+      <div class="scenarios-scroll">
+        ${SCENARIOS.map(sc => `
+          <div class="scenario-card cat-${sc.category}" onclick="openBrief('${sc.id}')">
+            <div class="scenario-icon" style="background:${catBg[sc.category]}">${sc.icon}</div>
+            <div class="scenario-body">
+              <div class="scenario-title">${sc.title}</div>
+              <div class="scenario-desc">${sc.desc}</div>
+              <div class="scenario-meta">
+                <span class="scenario-tag">${sc.character.name}</span>
+                <span class="scenario-difficulty diff-${sc.difficulty}">${sc.difficulty}</span>
+                <span class="scenario-tag">${sc.turns} turns</span>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>
+
+      ${S.history.length > 0 ? `
+        <div class="section-hd"><span class="section-hd-title">Recent sessions</span></div>
+        ${S.history.slice(0,5).map(h => {
+          const sc = SCENARIOS.find(s=>s.id===h.scenarioId)||{};
+          return `<div class="history-item" onclick="showHistoryFeedback('${h.id}')">
+            <div class="history-item-top">
+              <div class="history-item-title">${sc.icon||'💬'} ${sc.title||h.scenarioId}</div>
+              <div class="history-item-date">${fmtDate(h.date)}</div>
+            </div>
+            <div class="history-item-scores">
+              <span style="font-size:11px;font-weight:700;color:${h.totalScore>=80?'var(--sage)':h.totalScore>=60?'var(--gold)':'var(--ember)'}">${h.totalScore}/100</span>
+              ${(h.rubric||[]).map(r=>`<span style="font-size:10px;color:var(--cream3);background:var(--ink3);padding:2px 7px;border-radius:99px">${r.name} ${r.score}</span>`).join('')}
+            </div>
+          </div>`;
+        }).join('')}
+        <div style="height:24px"></div>` : '<div style="height:24px"></div>'}
+    </div>
+  </div>`;
+}
+
+// ── BRIEF ─────────────────────────────────────────────────────────────────────
+function openBrief(id) {
+  S.scenario = SCENARIOS.find(s => s.id === id);
+  S.view = 'brief';
+  render();
+}
+
+function buildBrief() {
+  const sc = S.scenario;
+  const catColors = {professional:'var(--ember)',social:'var(--sage)',difficult:'var(--gold)',leadership:'var(--sky)'};
+  return `<div style="display:flex;flex-direction:column;height:100vh">
+    <div style="flex-shrink:0;padding:calc(var(--safe-t)+12px) 16px 12px;background:var(--ink2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px">
+      <button onclick="S.view='home';render()" style="width:36px;height:36px;border-radius:var(--r-sm);background:var(--ink3);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cream)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div style="font-size:15px;font-weight:600;color:var(--cream)">Scenario brief</div>
+    </div>
+
+    <div class="screen">
+      <div style="padding:20px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+          <div style="font-size:32px">${sc.icon}</div>
+          <div>
+            <div style="font-family:var(--font-d);font-size:26px;color:var(--cream);line-height:1.1">${sc.title}</div>
+            <span class="scenario-difficulty diff-${sc.difficulty}" style="margin-top:4px;display:inline-block">${sc.difficulty}</span>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--cream3);margin-bottom:20px;line-height:1.6">${sc.desc}</div>
+
+        <div class="brief-card">
+          <div class="brief-row">
+            <div class="brief-icon">🧑‍💼</div>
+            <div><div class="brief-label">You're speaking with</div><div class="brief-val">${sc.character.name} — ${sc.character.role}</div></div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-icon">📍</div>
+            <div><div class="brief-label">Situation</div><div class="brief-val">${sc.context}</div></div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-icon">🎯</div>
+            <div><div class="brief-label">Your goal</div><div class="brief-val">${sc.goal}</div></div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-icon">🔄</div>
+            <div><div class="brief-label">Length</div><div class="brief-val">${sc.turns} exchanges (${Math.round(sc.turns*1.5)}–${sc.turns*2} mins)</div></div>
+          </div>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cream3);margin-bottom:8px">Tips before you start</div>
+        ${sc.tips.map(t=>`<div style="display:flex;gap:8px;margin-bottom:8px;font-size:13px;color:var(--cream2);line-height:1.5"><span style="color:var(--ember);flex-shrink:0;font-weight:700">→</span>${t}</div>`).join('')}
+
+        <div style="background:var(--ember-d);border:1px solid rgba(232,80,10,.25);border-radius:var(--r-sm);padding:12px;margin-top:4px;margin-bottom:20px">
+          <div style="font-size:11px;font-weight:700;color:var(--ember);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">How it works</div>
+          <div style="font-size:13px;color:var(--cream2);line-height:1.6">Type your responses as you would actually say them. Be as natural as possible — write the way you speak, not the way you write. The AI will respond in character. When the conversation ends, you'll get detailed feedback on all 5 communication metrics.</div>
+        </div>
+
+        <button onclick="startChat()" style="width:100%;padding:16px;border-radius:var(--r);background:var(--ember);color:#fff;font-size:16px;font-weight:700;transition:opacity .15s">
+          Start conversation →
+        </button>
+        <div style="height:24px"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── CHAT ──────────────────────────────────────────────────────────────────────
+async function startChat() {
+  S.messages = [];
+  S.turnCount = 0;
+  S.view = 'loading';
+  render();
+  document.getElementById('root').querySelector('.loading-text').textContent = 'Setting the scene…';
+
+  try {
+    const opening = await callClaude(
+      [{ role: 'user', content: `Begin the conversation. Start with your opening line as ${S.scenario.character.name}. Keep it to 1-2 sentences. Set the scene naturally.` }],
+      S.scenario.systemPrompt
+    );
+    S.messages = [{ role: 'ai', content: opening, time: fmtTime() }];
+    S.view = 'chat';
+    render();
+  } catch(e) {
+    showToast('Error: ' + e.message);
+    console.error('startChat error:', e);
+    S.view = 'brief';
+    render();
+  }
+}
+
+function buildChat() {
+  const sc = S.scenario;
+  const pct = Math.min(S.turnCount / sc.turns * 100, 100);
+  return `<div style="display:flex;flex-direction:column;height:100vh">
+    <div class="chat-topbar">
+      <button class="chat-back" onclick="confirmExit()">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="chat-character">
+        <div class="char-avatar" style="background:var(--ink4)">${sc.character.emoji}</div>
+        <div class="char-info">
+          <div class="char-name">${sc.character.name}</div>
+          <div class="char-status"><span class="char-dot"></span>In conversation</div>
+        </div>
+      </div>
+      <button class="chat-end-btn" onclick="endChat()">End & review</button>
+    </div>
+
+    <div class="turn-bar">
+      <div style="font-size:11px;color:var(--cream3);flex-shrink:0">${sc.title}</div>
+      <div class="turn-track"><div class="turn-fill" id="turn-fill" style="width:${pct}%"></div></div>
+      <div class="turn-label">${S.turnCount}/${sc.turns}</div>
+    </div>
+
+    <div class="messages" id="messages-area">
+      ${S.messages.map(m => buildMsg(m)).join('')}
+      <div id="typing-indicator" style="display:none">
+        <div style="display:flex;gap:10px;max-width:90%;animation:msgIn .2s ease">
+          <div class="msg-avatar" style="background:var(--ink4)">${sc.character.emoji}</div>
+          <div class="typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+        </div>
+      </div>
+      <div id="scroll-anchor"></div>
+    </div>
+
+    <div class="chat-input-area">
+      <textarea class="chat-textarea" id="chat-input" placeholder="Type your response…" rows="1"
+        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="chat-send" id="send-btn" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>`;
+}
+
+function buildMsg(m) {
+  const isAI = m.role === 'ai';
+  const sc = S.scenario;
+  return `<div class="msg ${isAI?'ai':'user'}">
+    <div class="msg-avatar" style="background:${isAI?'var(--ink4)':'var(--ember)'}">${isAI?sc.character.emoji:'🧑'}</div>
+    <div>
+      <div class="msg-bubble">${escHtml(m.content)}</div>
+      <div class="msg-time">${m.time}</div>
+    </div>
+  </div>`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function setupChat() {
+  scrollToBottom();
+  setTimeout(() => document.getElementById('chat-input')?.focus(), 300);
+}
+
+function scrollToBottom() {
+  const el = document.getElementById('scroll-anchor');
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+async function sendMessage() {
+  const inp = document.getElementById('chat-input');
+  const btn = document.getElementById('send-btn');
+  const text = inp?.value.trim();
+  if (!text || btn?.disabled) return;
+
+  inp.value = ''; inp.style.height = 'auto';
+  btn.disabled = true;
+
+  // Add user message
+  S.messages.push({ role: 'user', content: text, time: fmtTime() });
+  S.turnCount++;
+  renderMessages();
+  showTyping(true);
+  scrollToBottom();
+
+  // Check if we should end
+  if (S.turnCount >= S.scenario.turns) {
+    await new Promise(r => setTimeout(r, 800));
+    showTyping(false);
+    endChat();
+    return;
+  }
+
+  try {
+    // Build message history for API
+    const apiMessages = S.messages.map(m => ({
+      role: m.role === 'ai' ? 'assistant' : 'user',
+      content: m.content,
+    }));
+
+    const reply = await callClaude(apiMessages, S.scenario.systemPrompt);
+    showTyping(false);
+    S.messages.push({ role: 'ai', content: reply, time: fmtTime() });
+    renderMessages();
+    scrollToBottom();
+
+    // Update turn bar
+    const pct = Math.min(S.turnCount / S.scenario.turns * 100, 100);
+    const fill = document.getElementById('turn-fill');
+    const label = document.querySelector('.turn-label');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.textContent = `${S.turnCount}/${S.scenario.turns}`;
+
+    if (S.turnCount >= S.scenario.turns - 1) {
+      setTimeout(() => showToast('One more exchange — then you\'ll get your feedback'), 500);
+    }
+  } catch(e) {
+    showTyping(false);
+    showToast('Error: ' + e.message);
+    console.error('sendMessage error:', e);
+    S.messages.pop(); S.turnCount--;
+  }
+  btn.disabled = false;
+  inp?.focus();
+}
+
+function showTyping(show) {
+  const el = document.getElementById('typing-indicator');
+  if (el) el.style.display = show ? 'block' : 'none';
+}
+
+function renderMessages() {
+  const area = document.getElementById('messages-area');
+  if (!area) return;
+  const typing = area.querySelector('#typing-indicator');
+  const anchor = area.querySelector('#scroll-anchor');
+  const msgs = S.messages.map(m => buildMsg(m)).join('');
+  area.innerHTML = msgs + `<div id="typing-indicator" style="${typing?.style.display==='block'?'':'display:none'}">
+    <div style="display:flex;gap:10px;max-width:90%;animation:msgIn .2s ease">
+      <div class="msg-avatar" style="background:var(--ink4)">${S.scenario.character.emoji}</div>
+      <div class="typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+    </div>
+  </div><div id="scroll-anchor"></div>`;
+  scrollToBottom();
+}
+
+function confirmExit() {
+  if (S.messages.length <= 1) { S.view = 'home'; render(); return; }
+  if (confirm('Exit this conversation? Your progress will be lost.')) {
+    S.view = 'home'; render();
+  }
+}
+
+// ── END & FEEDBACK ────────────────────────────────────────────────────────────
+async function endChat() {
+  if (S.messages.filter(m=>m.role==='user').length < 2) {
+    showToast('Have at least 2 exchanges before ending');
+    return;
+  }
+  S.view = 'loading';
+  render();
+
+  try {
+    const transcript = S.messages
+      .map(m => `${m.role==='user'?'STUDENT':'CHARACTER'}: ${m.content}`)
+      .join('\n\n');
+
+    const feedbackPrompt = `You are an expert communication coach evaluating a student's performance in a roleplay scenario.
+
+SCENARIO: ${S.scenario.title}
+SCENARIO CONTEXT: ${S.scenario.context}
+STUDENT'S GOAL: ${S.scenario.goal}
+
+CONVERSATION TRANSCRIPT:
+${transcript}
+
+Evaluate the student's communication across these 5 metrics (score each 1-5):
+1. Clarity — how clearly they expressed ideas
+2. Confidence — how assured and assertive they came across
+3. Vocabulary — quality and range of language used
+4. Fluency — how natural and smooth their communication was
+5. Structure — how well-organised and logical their responses were
+
+Respond ONLY with a JSON object in exactly this format (no markdown, no backticks):
+{
+  "rubric": [
+    {"name":"Clarity","score":4,"note":"One sentence specific observation"},
+    {"name":"Confidence","score":3,"note":"One sentence specific observation"},
+    {"name":"Vocabulary","score":4,"note":"One sentence specific observation"},
+    {"name":"Fluency","score":4,"note":"One sentence specific observation"},
+    {"name":"Structure","score":3,"note":"One sentence specific observation"}
+  ],
+  "strengths": ["Specific strength 1","Specific strength 2"],
+  "improvements": ["Specific improvement 1","Specific improvement 2"],
+  "bestPhrase": "The best or most effective sentence the student said",
+  "coachNote": "One powerful sentence of overall coaching advice personalised to this student",
+  "goalAchieved": true
+}`;
+
+    const raw = await callClaude(
+      [{ role: 'user', content: feedbackPrompt }],
+      'You are a communication coach. Respond only with valid JSON.',
+      1200
+    );
+
+    let fb;
+    try {
+      const clean = raw.replace(/```json|```/g,'').trim();
+      fb = JSON.parse(clean);
+    } catch(e) {
+      throw new Error('Could not parse feedback');
+    }
+
+    const totalScore = Math.round(fb.rubric.reduce((s,r) => s + r.score, 0) / fb.rubric.length * 20);
+    fb.totalScore = totalScore;
+    S.feedback = fb;
+
+    // Save to history + cloud
+    const entry = {
+      id: Date.now().toString(),
+      scenarioId: S.scenario.id,
+      scenarioTitle: S.scenario.title,
+      date: new Date().toISOString(),
+      totalScore,
+      rubric: fb.rubric,
+      goalAchieved: fb.goalAchieved,
+      turns: S.messages.filter(m=>m.role==='user').length,
+      messages: S.messages,
+      feedback: fb,
+    };
+    saveHistory(entry);
+    saveSessionCloud(entry);
+
+    S.view = 'feedback';
+    render();
+
+  } catch(e) {
+    console.error(e);
+    showToast('Could not generate feedback. Check your connection.');
+    S.view = 'chat';
+    render();
+    setupChat();
+  }
+}
+
+// ── FEEDBACK ──────────────────────────────────────────────────────────────────
+function buildFeedback() {
+  const fb = S.feedback;
+  const sc = S.scenario;
+  const total = fb.totalScore;
+  const circumference = 326;
+  const offset = circumference - (total/100) * circumference;
+  const strokeColor = total >= 80 ? 'var(--sage)' : total >= 60 ? 'var(--gold)' : 'var(--ember)';
+  const rubricColors = ['var(--ember)','var(--gold)','var(--sage)','var(--sky)','var(--cream2)'];
+
+  const userMessages = S.messages.filter(m => m.role === 'user');
+  const aiMessages = S.messages.filter(m => m.role === 'ai');
+
+  return `<div style="display:flex;flex-direction:column;height:100vh">
+    <div style="flex-shrink:0;padding:calc(var(--safe-t)+12px) 16px 12px;background:var(--ink2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px">
+      <button onclick="S.view='home';render()" style="width:36px;height:36px;border-radius:var(--r-sm);background:var(--ink3);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cream)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div style="font-size:15px;font-weight:600;color:var(--cream)">Session feedback</div>
+    </div>
+
+    <div class="feedback-screen">
+      <div class="feedback-hero">
+        <div class="feedback-label">Feedback report</div>
+        <div class="feedback-title">${sc.icon} ${sc.title}</div>
+        <div class="feedback-scenario">${sc.character.name} · ${S.messages.filter(m=>m.role==='user').length} exchanges</div>
+
+        <div class="score-circle-wrap">
+          <div class="score-circle">
+            <svg viewBox="0 0 120 120">
+              <circle class="score-circle-bg" cx="60" cy="60" r="52"/>
+              <circle class="score-circle-fill" cx="60" cy="60" r="52" style="stroke:${strokeColor};stroke-dashoffset:${offset}"/>
+            </svg>
+            <div class="score-circle-center">
+              <div class="score-big" style="color:${strokeColor}">${total}</div>
+              <div class="score-denom">/100</div>
+            </div>
+          </div>
+        </div>
+        <div class="score-label">${total>=80?'Excellent session 💪':total>=65?'Good effort 👍':total>=50?'Keep practising 🔄':'Room to grow — keep going 📈'}</div>
+        <div style="margin-top:10px;display:flex;justify-content:center">
+          <span style="font-size:12px;padding:5px 14px;border-radius:99px;background:${fb.goalAchieved?'var(--sage-d)':'var(--ember-d)'};color:${fb.goalAchieved?'var(--sage)':'var(--ember)'};border:1px solid ${fb.goalAchieved?'rgba(61,170,114,.3)':'rgba(232,80,10,.3)'};font-weight:600">
+            ${fb.goalAchieved ? '✓ Goal achieved' : '✗ Goal not fully achieved'}
+          </span>
+        </div>
+      </div>
+
+      <div class="feedback-body">
+        <!-- Rubric -->
+        <div class="rubric-title">Performance breakdown</div>
+        ${fb.rubric.map((r,i) => {
+          const pct = (r.score/5)*100;
+          const col = r.score>=4?'var(--sage)':r.score>=3?'var(--gold)':'var(--ember)';
+          return `<div class="rubric-row">
+            <div class="rubric-row-top">
+              <span class="rubric-name">${r.name}</span>
+              <span class="rubric-score" style="color:${col}">${r.score}/5</span>
+            </div>
+            <div class="rubric-bar-bg"><div class="rubric-bar-fill" style="width:${pct}%;background:${col}"></div></div>
+            <div class="rubric-note">${r.note}</div>
+          </div>`;
+        }).join('')}
+
+        <div class="divider-line"></div>
+
+        <!-- Coach note -->
+        <div class="fb-section">
+          <div class="fb-section-title">Coach says</div>
+          <div class="fb-card" style="border-color:rgba(232,80,10,.3);background:var(--ember-d);font-size:14px;font-style:italic">
+            "${fb.coachNote}"
+          </div>
+        </div>
+
+        <!-- Strengths -->
+        <div class="fb-section">
+          <div class="fb-section-title" style="color:var(--sage)"><span style="background:var(--sage)"></span>What worked</div>
+          ${fb.strengths.map(s => `<div class="fb-card positive">✓ ${s}</div>`).join('')}
+        </div>
+
+        <!-- Improvements -->
+        <div class="fb-section">
+          <div class="fb-section-title">What to improve</div>
+          ${fb.improvements.map(s => `<div class="fb-card improve">→ ${s}</div>`).join('')}
+        </div>
+
+        <!-- Best phrase -->
+        ${fb.bestPhrase ? `
+        <div class="fb-section">
+          <div class="fb-section-title" style="color:var(--gold)">Best moment</div>
+          <div class="fb-card phrase" style="font-size:14px">"${fb.bestPhrase}"</div>
+        </div>` : ''}
+
+        <!-- Transcript toggle -->
+        <button class="transcript-toggle" onclick="toggleTranscript()">
+          <span>View full transcript</span>
+          <svg id="transcript-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cream3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="transcript-body" id="transcript-body">
+          ${S.messages.map(m => `
+            <div class="transcript-line">
+              <div class="t-speaker ${m.role==='user'?'t-you':'t-them'}">${m.role==='user'?'You':sc.character.name}</div>
+              <div style="font-size:13px;color:${m.role==='user'?'var(--cream)':'var(--cream3)'}">${escHtml(m.content)}</div>
+            </div>`).join('')}
+        </div>
+
+        <div class="action-btns">
+          <button class="btn-ghost" onclick="openBrief('${sc.id}')">Try again</button>
+          <button class="btn-primary" onclick="S.view='home';render()">All scenarios →</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleTranscript() {
+  const body = document.getElementById('transcript-body');
+  const arrow = document.getElementById('transcript-arrow');
+  if (!body) return;
+  const open = body.style.display === 'block';
+  body.style.display = open ? 'none' : 'block';
+  if (arrow) arrow.style.transform = open ? '' : 'rotate(180deg)';
+}
+
+function showHistoryFeedback(id) {
+  const entry = S.history.find(h => h.id === id);
+  if (!entry) return;
+  S.scenario = SCENARIOS.find(s => s.id === entry.scenarioId) || SCENARIOS[0];
+  S.messages = entry.messages || [];
+  S.feedback = entry.feedback;
+  S.view = 'feedback';
+  render();
+}
+
+function buildLoading() {
+  return `<div class="loading-overlay fade-in">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loading-text">Preparing your session…</div>
+  </div>`;
+}
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CONFIG
+// ─────────────────────────────────────────────────────────────────────────────
+const SUPABASE_URL    = 'https://gaeegticufsynoahgpom.supabase.co';
+const SUPABASE_ANON   = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdhZWVndGljdWZzeW5vYWhncG9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMTExMTUsImV4cCI6MjA5NjU4NzExNX0.VoQ9w2Dc1F0JNT8bjZKSfSWBBNlsr0wgyXvuJ7xOqQQ';
+const COURSE_CODE     = 'SC2024';      // ← your course code
+const INST_PASSWORD   = 'admin123';    // ← change to a strong password
+
+// ── Identity ──────────────────────────────────────────────────────────────────
+let IDENTITY = { name: '', code: '' };
+
+function loadIdentity() {
+  try {
+    const s = localStorage.getItem('roleplay_identity');
+    if (s) { const p = JSON.parse(s); if (p.name && p.code) { IDENTITY = p; return true; } }
+  } catch {}
+  return false;
+}
+function saveIdentity() {
+  localStorage.setItem('roleplay_identity', JSON.stringify(IDENTITY));
+}
+function signOut() {
+  localStorage.removeItem('roleplay_identity');
+  IDENTITY = { name: '', code: '' };
+  S.view = 'onboard';
+  render();
+}
+
+// ── Supabase ──────────────────────────────────────────────────────────────────
+async function sbReq(method, path, body=null) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    method,
+    headers: {
+      'apikey': SUPABASE_ANON,
+      'Authorization': `Bearer ${SUPABASE_ANON}`,
+      'Content-Type': 'application/json',
+      'Prefer': method === 'POST' ? 'return=representation' : '',
+    },
+    body: body ? JSON.stringify(body) : null,
+  });
+  if (!res.ok) throw new Error(await res.text());
+  const t = await res.text(); return t ? JSON.parse(t) : [];
+}
+
+async function saveSessionCloud(entry) {
+  if (!IDENTITY.name) return;
+  try {
+    await sbReq('POST', 'roleplay_sessions', {
+      student_name:    IDENTITY.name,
+      course_code:     IDENTITY.code,
+      scenario_id:     entry.scenarioId,
+      scenario_title:  entry.scenarioTitle,
+      total_score:     entry.totalScore,
+      clarity:         entry.rubric.find(r=>r.name==='Clarity')?.score || 0,
+      confidence:      entry.rubric.find(r=>r.name==='Confidence')?.score || 0,
+      vocabulary:      entry.rubric.find(r=>r.name==='Vocabulary')?.score || 0,
+      fluency:         entry.rubric.find(r=>r.name==='Fluency')?.score || 0,
+      structure:       entry.rubric.find(r=>r.name==='Structure')?.score || 0,
+      goal_achieved:   entry.goalAchieved,
+      turns:           entry.turns,
+    });
+  } catch(e) { console.warn('Cloud save failed', e); }
+}
+
+async function loadInstructorData() {
+  const el = document.getElementById('inst-content');
+  if (!el) return;
+  try {
+    const rows = await sbReq('GET', `roleplay_sessions?course_code=eq.${encodeURIComponent(COURSE_CODE)}&order=played_at.desc`);
+
+    // Group by student
+    const students = {};
+    rows.forEach(r => {
+      if (!students[r.student_name]) students[r.student_name] = { name: r.student_name, sessions: [] };
+      students[r.student_name].sessions.push(r);
+    });
+    const list = Object.values(students).sort((a,b) => b.sessions.length - a.sessions.length);
+    const today = new Date().toISOString().slice(0,10);
+    const activeToday = new Set(rows.filter(r => r.played_at?.slice(0,10) === today).map(r => r.student_name)).size;
+    const avgScore = rows.length ? Math.round(rows.reduce((s,r)=>s+(r.total_score||0),0)/rows.length) : 0;
+
+    el.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+        ${[
+          {val:list.length,        lbl:'Students',       col:'var(--ember)'},
+          {val:rows.length,        lbl:'Total sessions', col:'var(--sage)'},
+          {val:activeToday,        lbl:'Active today',   col:'var(--gold)'},
+          {val:avgScore,           lbl:'Avg score',      col:'var(--sky)'},
+        ].map(s=>`<div style="background:var(--ink3);border:1px solid var(--line2);border-radius:var(--r-sm);padding:14px;border-top:2px solid ${s.col}">
+          <div style="font-family:var(--font-d);font-size:28px;color:var(--cream)">${s.val}</div>
+          <div style="font-size:11px;color:var(--cream3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px">${s.lbl}</div>
+        </div>`).join('')}
+      </div>
+
+      <div style="font-size:11px;font-weight:600;color:var(--cream3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">All students</div>
+
+      ${!list.length ? `<div style="text-align:center;color:var(--cream3);padding:32px;font-size:14px;line-height:1.7">No sessions logged yet.<br>Students need to complete a scenario first.</div>` :
+        list.map(s => {
+          const avgS   = Math.round(s.sessions.reduce((a,r)=>a+(r.total_score||0),0)/s.sessions.length);
+          const avgCl  = (s.sessions.reduce((a,r)=>a+(r.clarity||0),0)/s.sessions.length).toFixed(1);
+          const avgCo  = (s.sessions.reduce((a,r)=>a+(r.confidence||0),0)/s.sessions.length).toFixed(1);
+          const goals  = s.sessions.filter(r=>r.goal_achieved).length;
+          const last   = s.sessions[0]?.played_at?.slice(0,10);
+          const lastLbl= !last?'Never':last===today?'Today':last===new Date(Date.now()-86400000).toISOString().slice(0,10)?'Yesterday':last;
+          const scoreCol = avgS>=80?'var(--sage)':avgS>=60?'var(--gold)':'var(--ember)';
+          // Most practised scenario
+          const scenarioCounts = {};
+          s.sessions.forEach(r => { scenarioCounts[r.scenario_title||r.scenario_id]=(scenarioCounts[r.scenario_title||r.scenario_id]||0)+1; });
+          const topScenario = Object.entries(scenarioCounts).sort((a,b)=>b[1]-a[1])[0]?.[0] || '—';
+          return `<div style="background:var(--ink3);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;margin-bottom:10px">
+            <div style="font-size:15px;font-weight:700;color:var(--cream);margin-bottom:10px">${s.name}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span style="background:var(--ember-d);color:${scoreCol};font-size:12px;padding:3px 10px;border-radius:99px;font-weight:700;border:1px solid rgba(232,80,10,.25)">⭐ ${avgS}/100 avg</span>
+              <span style="background:var(--ink4);color:var(--cream2);font-size:12px;padding:3px 10px;border-radius:99px">📅 ${s.sessions.length} sessions</span>
+              <span style="background:var(--ink4);color:var(--cream2);font-size:12px;padding:3px 10px;border-radius:99px">🎯 ${goals}/${s.sessions.length} goals</span>
+              <span style="background:var(--ink4);color:var(--cream2);font-size:12px;padding:3px 10px;border-radius:99px">💬 Clarity ${avgCl}/5</span>
+              <span style="background:var(--ink4);color:var(--cream2);font-size:12px;padding:3px 10px;border-radius:99px">💪 Conf ${avgCo}/5</span>
+              <span style="background:var(--ink4);color:var(--cream2);font-size:12px;padding:3px 10px;border-radius:99px">🏆 Fav: ${topScenario}</span>
+              <span style="background:${last===today?'var(--sage-d)':'var(--ink4)'};color:${last===today?'var(--sage)':'var(--cream3)'};font-size:12px;padding:3px 10px;border-radius:99px">Last: ${lastLbl}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      <div style="height:32px"></div>`;
+  } catch(e) {
+    el.innerHTML = `<div style="color:var(--cream3);text-align:center;padding:32px">Could not load data. Check your connection.</div>`;
+  }
+}
+
+// ── Onboard screen ────────────────────────────────────────────────────────────
+function buildOnboard() {
+  return `<div style="display:flex;flex-direction:column;height:100vh;background:var(--ink)">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px">
+      <div style="font-family:var(--font-d);font-size:44px;color:var(--cream);line-height:1;margin-bottom:4px">Role<em style="color:var(--ember);font-style:italic">Play</em></div>
+      <div style="font-size:14px;color:var(--cream3);margin-bottom:44px;text-align:center;line-height:1.6">AI-powered communication practice<br>Speak Confidently programme</div>
+
+      <div style="width:100%;background:var(--ink2);border-radius:var(--r);padding:24px;border:1px solid var(--line2)">
+        <div style="font-size:17px;font-weight:700;color:var(--cream);margin-bottom:6px">Welcome 👋</div>
+        <div style="font-size:13px;color:var(--cream3);margin-bottom:22px;line-height:1.6">Enter your name and course code to get started. Your session history and scores save automatically.</div>
+
+        <div style="font-size:11px;font-weight:600;color:var(--cream3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Your name</div>
+        <input id="ob-name" style="width:100%;padding:13px 14px;border-radius:var(--r-sm);border:1.5px solid var(--line2);background:var(--ink3);color:var(--cream);font-size:16px;outline:none;margin-bottom:14px;-webkit-appearance:none;font-family:var(--font-b);transition:border-color .2s" placeholder="e.g. Priya Sharma" autocomplete="name" autocorrect="off" onfocus="this.style.borderColor='rgba(232,80,10,.5)'" onblur="this.style.borderColor='var(--line2)'">
+
+        <div style="font-size:11px;font-weight:600;color:var(--cream3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Course code</div>
+        <input id="ob-code" style="width:100%;padding:13px 14px;border-radius:var(--r-sm);border:1.5px solid var(--line2);background:var(--ink3);color:var(--cream);font-size:16px;outline:none;margin-bottom:22px;-webkit-appearance:none;font-family:var(--font-b);text-transform:uppercase;transition:border-color .2s" placeholder="e.g. SC2024" autocomplete="off" autocorrect="off" autocapitalize="characters" oninput="this.value=this.value.toUpperCase()" onfocus="this.style.borderColor='rgba(232,80,10,.5)'" onblur="this.style.borderColor='var(--line2)'" onkeydown="if(event.key==='Enter')doOnboard()">
+
+        <button onclick="doOnboard()" style="width:100%;padding:15px;border-radius:var(--r-sm);background:var(--ember);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;font-family:var(--font-b);transition:opacity .15s" onmousedown="this.style.opacity='.85'" onmouseup="this.style.opacity='1'">
+          Start practising →
+        </button>
+      </div>
+
+      <button onclick="showInstLogin()" style="margin-top:20px;font-size:13px;color:var(--cream3);text-decoration:underline;background:none;border:none;cursor:pointer;font-family:var(--font-b)">Instructor login</button>
+    </div>
+  </div>`;
+}
+
+function doOnboard() {
+  const name = document.getElementById('ob-name')?.value.trim();
+  const code = document.getElementById('ob-code')?.value.trim().toUpperCase();
+  if (!name) { showToast('Please enter your name'); return; }
+  if (!code)  { showToast('Please enter the course code'); return; }
+  if (code !== COURSE_CODE) { showToast('Course code not recognised — ask your instructor'); return; }
+  IDENTITY = { name, code };
+  saveIdentity();
+  S.view = 'home';
+  render();
+}
+
+// ── Instructor ────────────────────────────────────────────────────────────────
+function showInstLogin() {
+  document.getElementById('root').insertAdjacentHTML('beforeend', `
+    <div id="inst-login-overlay" style="position:fixed;inset:0;background:rgba(10,12,18,.92);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:flex-end">
+      <div style="background:var(--ink2);border-radius:22px 22px 0 0;padding:8px 20px calc(var(--safe-b)+20px);width:100%;border-top:1px solid var(--line2)">
+        <div style="width:36px;height:4px;background:var(--ink4);border-radius:99px;margin:10px auto 18px"></div>
+        <div style="font-family:var(--font-d);font-size:24px;color:var(--cream);margin-bottom:4px">Instructor Login</div>
+        <div style="font-size:13px;color:var(--cream3);margin-bottom:18px">Enter your instructor password</div>
+        <input id="inst-pw" type="password" placeholder="Password"
+          style="width:100%;padding:13px 14px;border-radius:var(--r-sm);border:1.5px solid var(--line2);background:var(--ink3);color:var(--cream);font-size:16px;outline:none;margin-bottom:14px;font-family:var(--font-b)"
+          onkeydown="if(event.key==='Enter')doInstLogin()">
+        <button onclick="doInstLogin()" style="width:100%;padding:14px;background:var(--ember);color:#fff;border-radius:var(--r-sm);font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:var(--font-b)">Open dashboard →</button>
+        <button onclick="document.getElementById('inst-login-overlay').remove()" style="width:100%;padding:12px;color:var(--cream3);font-size:14px;background:none;border:none;cursor:pointer;font-family:var(--font-b);margin-top:4px">Cancel</button>
+      </div>
+    </div>`);
+  setTimeout(() => document.getElementById('inst-pw')?.focus(), 100);
+}
+
+function doInstLogin() {
+  const pw = document.getElementById('inst-pw')?.value;
+  if (pw !== INST_PASSWORD) { showToast('Wrong password'); return; }
+  document.getElementById('inst-login-overlay')?.remove();
+  S.view = 'instructor';
+  render();
+}
+
+function buildInstructorShell() {
+  return `<div style="display:flex;flex-direction:column;height:100vh;background:var(--ink)">
+    <div style="flex-shrink:0;padding:calc(var(--safe-t)+12px) 16px 12px;background:var(--ink2);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between">
+      <div style="font-family:var(--font-d);font-size:22px;color:var(--cream)">Dashboard</div>
+      <button onclick="S.view='home';render()" style="font-size:13px;color:var(--cream3);text-decoration:underline;background:none;border:none;cursor:pointer;font-family:var(--font-b)">Exit</button>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:20px" id="inst-content">
+      <div style="display:flex;align-items:center;justify-content:center;height:150px;gap:12px;color:var(--cream3)">
+        <div style="width:24px;height:24px;border:2px solid var(--line2);border-top-color:var(--ember);border-radius:50%;animation:spin .7s linear infinite"></div>
+        Loading student data…
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+loadHistory();
+if (loadIdentity()) {
+  S.view = 'home';
+} else {
+  S.view = 'onboard';
+}
+render();
+
+// ── PWA manifest ──────────────────────────────────────────────────────────────
+try {
+  const m = {name:"RolePlay – Communication Practice",short_name:"RolePlay",start_url:"/",display:"standalone",background_color:"#0D0F14",theme_color:"#0D0F14",orientation:"portrait"};
+  const blob = new Blob([JSON.stringify(m)],{type:'application/json'});
+  const link = document.createElement('link'); link.rel='manifest'; link.href=URL.createObjectURL(blob);
+  document.head.appendChild(link);
+} catch {}
+</script>
+</body>
+</html>
